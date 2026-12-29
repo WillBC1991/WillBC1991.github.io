@@ -34,6 +34,9 @@ export const PERFIL = `
 - Fondo de Ahorro (uso interno): acumulado del fondo de ahorro por razón social y quincena, notas por empleado, auditoría e historial.
 - Reporte Camino del Sol (uso interno): procesa nóminas en el navegador y genera el reporte en Excel; lista de facturas editable y avance guardado en el navegador.
 - Panel administrativo (uso interno): panel de solo lectura con el estado de todos los proyectos del servidor (sitios, servicios, tareas, respaldos, carga, memoria, disco) y alertas; sin datos personales.
+- Servidor de aplicaciones (uso interno): servidor Ubuntu propio donde viven los sistemas internos; Caddy en Docker como proxy inverso con HTTPS interno y cabeceras de seguridad, acceso solo desde la red de la oficina, servicios systemd sin privilegios, ciclo previo → producción con visto bueno y respaldos con regreso a versiones.
+- Smart RH además: altas y bajas sincronizadas con BioTime, aviso diario por correo de colaboradores sin checadas (respeta festivos, vacaciones y home office), portal con cuentas por rol.
+- Caso técnico de BID Capital: las facturas mostraban montos de la plantilla en la vista protegida de Excel porque las fórmulas conservaban resultados guardados; se resolvió escribiendo el resultado correcto junto con cada fórmula.
 
 ## Certificaciones
 - PMP – Profesional en Dirección de Proyectos (PMI, 2025).

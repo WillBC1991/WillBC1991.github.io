@@ -332,6 +332,19 @@ body.en-escritorio.fondo-imagen .fondo .logo{opacity:.5;filter:brightness(3) dro
 .detalle .visitar{margin-top:1.4rem}
 .detalle .interno{margin-top:1.2rem;padding:.7rem .9rem;border-radius:10px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);font-size:.9em;opacity:.9}
 .vacio{padding:40px 0;color:var(--tenue)}
+.filtros{display:flex;gap:6px;margin-top:1rem;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
+.filtros::-webkit-scrollbar{display:none}
+.filtros button{flex:none;padding:6px 12px;border-radius:999px;border:1px solid var(--linea);background:rgba(255,255,255,.03);color:#dfe2f3;font:inherit;font-size:.8rem;cursor:pointer;white-space:nowrap}
+.filtros button small{opacity:.55;margin-left:2px}
+.filtros button:hover{border-color:rgba(242,179,61,.6)}
+.filtros button[aria-pressed="true"]{background:rgba(242,179,61,.16);border-color:rgba(242,179,61,.7);color:#fff}
+.destacados{margin:.4rem 0 0;padding-left:1.15rem;line-height:1.55}
+.destacados li{margin:.3rem 0}
+.destacados li::marker{color:rgba(242,179,61,.85)}
+.detalle .caso{margin-top:1.3rem;padding:.9rem 1.1rem;border-radius:12px;border:1px solid var(--linea);border-left:3px solid rgba(242,179,61,.75);background:rgba(255,255,255,.03)}
+.detalle .caso h4{margin-top:0}
+.detalle .caso p{margin:.45rem 0;font-size:.92em;line-height:1.55}
+.detalle .privacidad{margin-top:1.2rem;padding:.7rem .9rem;border-radius:10px;border:1px solid rgba(63,182,139,.35);background:rgba(63,182,139,.07);font-size:.9em;line-height:1.5}
 
 /* CV */
 .linea-tiempo{list-style:none;margin:1rem 0 0;padding:0;border-left:2px solid var(--linea)}
@@ -636,58 +649,97 @@ const INICIO_TI = 2014;   // primer puesto en TI (Instituto Mexicano del Petról
 const STACK = ["Firebase","Firestore","Firebase Auth","JavaScript","HTML / CSS","Google AI Studio","Gemini API","Zoom Phone API","BioTime API","Excel / SheetJS","Claude Code","Google Cloud Run","Python","Node.js","SQLite","Caddy","Docker","Ubuntu / Linux","Tesseract.js (OCR)","Microsoft 365","Mejora continua","Documentación de procesos"];
 
 const PROYECTOS = [
-  {id:"smart-support", nombre:"Smart Support", color:"#ef7d3c", corto:"Sistema de gestión ITSM para la mesa de servicio",
+  {id:"smart-support", nombre:"Smart Support", color:"#ef7d3c", cat:"ti", corto:"Sistema de gestión ITSM para la mesa de servicio",
    imagen:"img/proyectos/smart-support.jpg", miniatura:"img/proyectos/smart-support-mini.jpg", url:"https://www.smartsupport.com.mx",
    texto:"Plataforma de gestión de servicios de TI (ITSM) que centraliza las solicitudes de soporte, automatiza los flujos de atención y deja trazabilidad de cada interacción. Usuarios y roles con permisos separados, autenticación obligatoria y reglas de seguridad por rol; servicios desplegados en la nube y listos para escalar.",
    tech:["ITSM / ITIL","Firebase Auth","Firestore","Google Cloud Run","Control de roles"]},
-  {id:"smart-core", nombre:"Smart Core", color:"#7c3aed", corto:"PMO para gestionar y controlar proyectos y procesos",
+  {id:"smart-core", nombre:"Smart Core", color:"#7c3aed", cat:"operacion", corto:"PMO para gestionar y controlar proyectos y procesos",
    imagen:"img/proyectos/smart-core.jpg", url:"https://smart-core-pmo-773941286828.us-west1.run.app/",
    texto:"Plataforma de PMO (oficina de gestión de proyectos) para optimizar y dar control a los procesos de la empresa desde un solo lugar, con acceso por usuario y generación de reportes en PDF y Excel. Desplegada en la nube con Google Cloud Run.",
    tech:["PMO","Gestión de proyectos","Google Cloud Run","Reportes PDF / Excel"]},
-  {id:"smart-rh", nombre:"Smart RH", color:"#3fb68b", corto:"Intranet de autoservicio para Recursos Humanos",
+  {id:"smart-rh", nombre:"Smart RH", color:"#3fb68b", cat:"rh", corto:"Intranet de autoservicio para Recursos Humanos",
    imagen:"img/proyectos/smart-rh.jpg", interno:true,
    texto:"Portal interno donde los colaboradores consultan y gestionan trámites de RH sin depender de correos ni hojas sueltas. Prototipo construido sobre Firebase con acceso por roles. Incluye el módulo de Incidencias BioTime, integrado por API con BioTime Cloud para cruzar las checadas biométricas contra las incidencias y eliminar el cruce manual en Excel.",
-   tech:["Claude Code","Firebase","Firestore","Auth por roles","JavaScript","BioTime API","Python","Caddy","Ubuntu","Microsoft 365"]},
-  {id:"clip-bsd", nombre:"Clip-BSD", color:"#ff7a00", corto:"CRM de transacciones de terminales por sucursal",
+   tech:["Claude Code","Firebase","Firestore","Auth por roles","JavaScript","BioTime API","Python","Caddy","Ubuntu","Microsoft 365"],
+   destacados:[
+     "Altas automáticas: quien aparece en BioTime sin ficha en Smart RH se da de alta solo.",
+     "Bajas sincronizadas: al confirmar una baja en Smart RH se registra en BioTime, validando que el código, la fecha y el nombre coincidan antes de aplicarla.",
+     "Aviso diario por correo (lunes a viernes) de colaboradores sin checadas, que respeta festivos, vacaciones, home office y colaboradores externos.",
+     "Calendario de días no laborables que se actualiza en todos los navegadores sin duplicar fechas.",
+     "Portal con cuentas por rol y contraseñas temporales cifradas que solo se envían por correo al usuario."],
+   privacidad:"Los avisos nunca escriben nombres en pantalla ni en registros: solo conteos, y el detalle va en un Excel adjunto al correo interno."},
+  {id:"clip-bsd", nombre:"Clip-BSD", color:"#ff7a00", cat:"finanzas", corto:"CRM de transacciones de terminales por sucursal",
    imagen:"img/proyectos/clip-bsd.jpg", url:"https://clip-bsd.ai.studio/",
    texto:"Portal empresarial para la conciliación bancaria, el control de comisiones y el historial de transacciones de las terminales de cobro de cada sucursal, con filtros, totales y seguimiento en tiempo real.",
    tech:["Firebase","Firestore","Google AI Studio","Dashboards","Conciliación bancaria"]},
-  {id:"smart-contabilidad", nombre:"Smart Contabilidad", color:"#2e9e5b", corto:"Registro de actividades del área contable",
+  {id:"smart-contabilidad", nombre:"Smart Contabilidad", color:"#2e9e5b", cat:"finanzas", corto:"Registro de actividades del área contable",
    imagen:"img/proyectos/smart-contabilidad.jpg", url:"https://smart-contabilidad-806855890789.us-west1.run.app/",
    texto:"Sistema tipo CRM con inteligencia artificial para el equipo contable: automatiza el registro de la jornada laboral, muestra el avance del equipo en tiempo real y da datos actualizados para tomar decisiones. Permisos distintos según el rol de cada usuario.",
    tech:["Firebase","Firestore","Google AI Studio","Google Cloud Run","Inteligencia artificial"]},
-  {id:"smart-operaciones", nombre:"Smart Operaciones", color:"#2563eb", corto:"Seguimiento de contratos y operación",
+  {id:"smart-operaciones", nombre:"Smart Operaciones", color:"#2563eb", cat:"operacion", corto:"Seguimiento de contratos y operación",
    imagen:"img/proyectos/smart-operaciones.jpg", url:"https://smart-operaciones-bsd.ai.studio/",
    texto:"Plataforma para gestionar la operación desde un solo lugar y dar seguimiento al ciclo de vida de los contratos, con información en tiempo real y analítica. Incluye el módulo de Llamadas de Calidad, integrado con la API de Zoom Phone para registrar y evaluar llamadas.",
    tech:["Firebase","Zoom Phone API","Google AI Studio","JavaScript","Analítica"]},
-  {id:"smart-signage", nombre:"Smart Signage", color:"#2563eb", corto:"Reproducción de pantallas en el corporativo",
+  {id:"smart-signage", nombre:"Smart Signage", color:"#2563eb", cat:"operacion", corto:"Reproducción de pantallas en el corporativo",
    imagen:"img/proyectos/smart-signage.jpg", interno:true,
    texto:"Sistema de señalización digital para las pantallas del corporativo: un panel administrativo con acceso por roles para publicar y programar contenido (felicitaciones por aniversario laboral, avisos, reloj y frases) que se reproduce en vivo en recepción.",
    tech:["Claude Code","Señalización digital","Node.js","Panel administrativo","Control de roles","Tiempo real"]},
-  {id:"bid-capital", nombre:"BID Capital", color:"#0ea5a4", corto:"Conversión de nóminas a facturas",
+  {id:"bid-capital", nombre:"BID Capital", color:"#0ea5a4", cat:"finanzas", corto:"Conversión de nóminas a facturas",
    interno:true,
    texto:"Página que convierte nóminas en facturas de Excel con el formato del cliente: lee varios tipos de nómina, genera una factura por empresa y las descarga en ZIP, con carga masiva. Valida los totales y busca cada razón social en el catálogo, con coincidencia aproximada o selección manual. Las nóminas se procesan solo en el navegador y nunca se suben al servidor; un historial guarda únicamente metadatos de cada carga y descarga.",
-   tech:["Claude Code","JavaScript","Excel","Catálogo SAT","Python","SQLite","Caddy","Ubuntu","Privacidad por diseño"]},
-  {id:"inntec-consulta", nombre:"Inntec consulta", color:"#e0a526", corto:"Consulta de tarjetas por cliente y plataforma",
+   tech:["Claude Code","JavaScript","Excel","Catálogo SAT","Python","SQLite","Caddy","Ubuntu","Privacidad por diseño"],
+   destacados:[
+     "Lee nóminas de distintos formatos y genera una factura por empresa, descargadas juntas en ZIP.",
+     "Carga masiva: el error de un archivo no detiene a los demás.",
+     "Valida que la suma por empresa coincida con el subtotal general de la nómina.",
+     "Búsqueda en el catálogo de clientes exacta, luego aproximada (solo si hay un candidato único) y, si no, selección manual.",
+     "Historial de cargas y descargas con filtros y exportación a Excel."],
+   privacidad:"Las nóminas se procesan solo en el navegador y nunca se suben al servidor; el historial guarda únicamente metadatos (fecha, usuario, archivo, cliente y estado).",
+   caso:{titulo:"Montos incorrectos en la vista protegida de Excel",
+     problema:"Al abrir la factura descargada sin “Habilitar edición”, los importes eran los de la plantilla; al habilitarla se recalculaban bien.",
+     causa:"La plantilla guardaba en sus fórmulas los resultados de una factura anterior. Se escribían las fórmulas nuevas pero se conservaban esos resultados, y Excel en vista protegida no recalcula.",
+     solucion:"Al generar cada factura se escribe, junto con la fórmula, su resultado correcto (subtotal, IVA y total). Se comprobó en el XML del archivo que trae los valores esperados."}},
+  {id:"inntec-consulta", nombre:"Inntec consulta", color:"#e0a526", cat:"finanzas", corto:"Consulta de tarjetas por cliente y plataforma",
    interno:true,
    texto:"Consulta web sobre una base de más de 18 mil tarjetas, con filtros por columna, totales por plataforma que se pueden pulsar y descarga en CSV de lo filtrado. Servicio de solo lectura con acceso por usuario y contraseña, disponible solo en la red interna.",
    tech:["Claude Code","Python","SQLite","API de solo lectura","Caddy","Ubuntu","CSV"]},
-  {id:"smart-lector", nombre:"Smart Lector", color:"#e4572e", corto:"De imagen de una tabla a Excel con OCR",
+  {id:"smart-lector", nombre:"Smart Lector", color:"#e4572e", cat:"rh", corto:"De imagen de una tabla a Excel con OCR",
    interno:true,
    texto:"Convierte la foto o captura de una tabla en un archivo de Excel. Detecta columnas y filas, lee cada celda con OCR y valida la suma contra el total, avisando diferencias de centavos. Todo corre en el navegador: la imagen nunca sale de la red.",
-   tech:["Claude Code","Tesseract.js","OCR","ExcelJS","JavaScript","Caddy"]},
-  {id:"fondo-ahorro", nombre:"Fondo de Ahorro", color:"#16a34a", corto:"Acumulado del fondo de ahorro por quincena",
+   tech:["Claude Code","Tesseract.js","OCR","ExcelJS","JavaScript","Caddy"],
+   privacidad:"Se descartó usar visión por API externa para leer nóminas: el OCR corre en el navegador y la imagen no sale de la red."},
+  {id:"fondo-ahorro", nombre:"Fondo de Ahorro", color:"#16a34a", cat:"rh", corto:"Acumulado del fondo de ahorro por quincena",
    interno:true,
    texto:"Sistema para llevar el acumulado del fondo de ahorro: carga los layouts por razón social y quincena, guarda notas por empleado y registra cada cambio en una auditoría con historial de layouts, notas y correos. Quitar un layout lo desactiva sin borrarlo.",
    tech:["Claude Code","Python","SQLite","Nómina","Auditoría","Caddy","Ubuntu"]},
-  {id:"camino-del-sol", nombre:"Reporte Camino del Sol", color:"#f59e0b", corto:"Reporte de nóminas a Excel",
+  {id:"camino-del-sol", nombre:"Reporte Camino del Sol", color:"#f59e0b", cat:"rh", corto:"Reporte de nóminas a Excel",
    interno:true,
    texto:"Página que procesa nóminas en el navegador y genera el reporte en Excel, eligiendo la pestaña según el archivo. La lista de facturas es editable (importe automático o fijado a mano) y el avance se guarda en el navegador para retomarlo después.",
-   tech:["Claude Code","JavaScript","Excel","localStorage","Nómina","Caddy"]},
-  {id:"panel-admin", nombre:"Panel administrativo", color:"#64748b", corto:"Monitoreo del estado de todos los sistemas",
+   tech:["Claude Code","JavaScript","Excel","localStorage","Nómina","Caddy"],
+   privacidad:"Las nóminas se procesan en el navegador; no se suben archivos al servidor."},
+  {id:"panel-admin", nombre:"Panel administrativo", color:"#64748b", cat:"ti", corto:"Monitoreo del estado de todos los sistemas",
    interno:true,
    texto:"Panel de solo lectura para ver de un vistazo el estado de todos los proyectos del servidor: disponibilidad de cada sitio, servicios, tareas programadas, respaldos, carga, memoria y disco. Genera alertas cuando algo no responde o falta espacio, y no muestra datos personales, solo estados y conteos.",
    tech:["Claude Code","Python","Monitoreo","Alertas","Ubuntu / systemd","Caddy","Docker"]},
+  {id:"servidor", nombre:"Servidor de aplicaciones", color:"#475569", cat:"ti", corto:"Infraestructura propia para los sistemas internos",
+   interno:true,
+   texto:"Servidor físico con Ubuntu donde viven los sistemas internos de la empresa. Todos se publican detrás de un único proxy inverso y siguen el mismo patrón de operación: seguros por defecto, probados antes de publicarse y con respaldo para regresar a la versión anterior.",
+   tech:["Claude Code","Ubuntu","Docker","Caddy","systemd","ufw","Python","SQLite","Respaldos"],
+   destacados:[
+     "Caddy en Docker como proxy inverso, con certificados HTTPS internos y cabeceras de seguridad (HSTS, CSP) en cada sitio.",
+     "Acceso solo desde la red de la oficina (y la VPN donde se autoriza), con una regla de firewall por servicio.",
+     "Servicios en systemd con usuarios sin privilegios; las APIs solo escuchan localmente y se exponen a través del proxy.",
+     "Ciclo de previo a producción: cada cambio se prueba primero en un entorno de previo y se publica solo con visto bueno.",
+     "Respaldo con fecha antes de cada cambio y respaldos nocturnos automáticos, con procedimiento documentado para regresar versiones.",
+     "Monitoreado por el Panel administrativo."],
+   privacidad:"Nada se expone a internet sin aprobación, los datos de personal no se envían a servicios externos y las credenciales nunca se muestran ni se guardan en archivos."},
+];
+const CATEGORIAS = [
+  {id:"", nombre:"Todos"},
+  {id:"rh", nombre:"RH y nómina"},
+  {id:"finanzas", nombre:"Finanzas"},
+  {id:"operacion", nombre:"Operación"},
+  {id:"ti", nombre:"Infraestructura y TI"},
 ];
 
 const EXPERIENCIA = [
@@ -1014,23 +1066,32 @@ function renderProyectos(el){
     </div>
     <div class="pagina"></div>`;
   const pag = el.querySelector('.pagina'), input = el.querySelector('input'), atras = el.querySelector('.atrasb');
+  let cat = '';
   function lista(filtro=''){
     atras.disabled = true;
     const f = filtro.toLowerCase();
-    const res = PROYECTOS.filter(p => (p.nombre+p.corto+p.tech.join(' ')).toLowerCase().includes(f));
+    const res = PROYECTOS.filter(p => (!cat || p.cat === cat) &&
+      [p.nombre, p.corto, p.texto, ...p.tech, ...(p.destacados || [])].join(' ').toLowerCase().includes(f));
     pag.innerHTML = `<h3>Proyectos</h3><p class="sub">Sistemas que he construido para la operación diaria.</p>
+      <div class="filtros" role="group" aria-label="Filtrar por categoría">${CATEGORIAS.map(c => `<button data-cat="${c.id}" aria-pressed="${c.id === cat}">${c.nombre} <small>${c.id ? PROYECTOS.filter(p => p.cat === c.id).length : PROYECTOS.length}</small></button>`).join('')}</div>
       ${res.length ? `<div class="rejilla">${res.map(p => `
         <button class="tarjeta" data-id="${p.id}">${mock(p)}
           <div class="info"><strong>${p.nombre}</strong><span>${p.corto}</span></div></button>`).join('')}</div>`
       : `<p class="vacio">No hay proyectos que coincidan con “${filtro}”. Prueba con “Firebase” o “API”.</p>`}`;
     pag.querySelectorAll('.tarjeta').forEach(t => t.onclick = () => detalle(t.dataset.id));
+    pag.querySelectorAll('.filtros button').forEach(b => b.onclick = () => { cat = b.dataset.cat; lista(input.value); });
   }
   function detalle(id){
     const p = PROYECTOS.find(x => x.id === id);
     contar('proyecto/' + id, p.nombre);
     atras.disabled = false;
     pag.innerHTML = `<div class="detalle">${mock(p, true)}<h3>${p.nombre}</h3><p class="sub">${p.corto}</p>
-      <p>${p.texto}</p><h4>Tecnología</h4><div class="chips">${p.tech.map(t=>`<span class="chip">${t}</span>`).join('')}</div>
+      <p>${p.texto}</p>
+      ${p.destacados ? `<h4>Lo que incluye</h4><ul class="destacados">${p.destacados.map(d => `<li>${d}</li>`).join('')}</ul>` : ''}
+      ${p.caso ? `<div class="caso"><h4>Caso técnico · ${p.caso.titulo}</h4>
+        <p><b>Problema.</b> ${p.caso.problema}</p><p><b>Causa.</b> ${p.caso.causa}</p><p><b>Solución.</b> ${p.caso.solucion}</p></div>` : ''}
+      ${p.privacidad ? `<p class="privacidad"><b>Privacidad por diseño.</b> ${p.privacidad}</p>` : ''}
+      <h4>Tecnología</h4><div class="chips">${p.tech.map(t=>`<span class="chip">${t}</span>`).join('')}</div>
       ${p.interno ? `<p class="interno">🔒 Uso interno · se ejecuta en un servidor interno de la empresa, solo accesible desde la red de la oficina.</p>` : ''}
       ${p.url ? `<a class="boton visitar" href="${p.url}" target="_blank" rel="noopener">Visitar ${(h => h.length <= 28 ? h : p.nombre)(p.url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, ''))} ↗</a>` : ''}</div>`;   // dominios muy largos: se muestra el nombre
     const cap = pag.querySelector('.detalle .captura');
