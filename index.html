@@ -159,7 +159,7 @@ body.en-escritorio.fondo-imagen .fondo .logo{opacity:.5;filter:brightness(3) dro
 .dock .ico{width:46px;height:46px}
 .dock button.abierta::after{content:"";position:absolute;left:50%;bottom:-6px;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:var(--icon-color, var(--cempasuchil))}
 .dock .sep{width:1px;align-self:stretch;margin:4px 2px;background:var(--linea)}
-.dock .apagar .app-icon{--brillo:#e8657a}   /* al pasar el mouse, brillo rojo */
+.dock .apagar .app-icon{--brillo:#ff5a6e;background:linear-gradient(160deg, rgba(255,90,110,.22), rgba(255,90,110,.08));border-color:rgba(255,90,110,.45)}   /* cerrar sesión en rojo */
 .estado{pointer-events:auto;position:absolute;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));
   padding:8px 14px;border-radius:14px;background:var(--cristal);border:1px solid var(--linea);backdrop-filter:blur(18px);
   font-size:.78rem;text-align:right;line-height:1.35}
@@ -212,7 +212,8 @@ body.en-escritorio.fondo-imagen .fondo .logo{opacity:.5;filter:brightness(3) dro
 .pie-menu small{display:block;font-size:.75rem;color:var(--tenue)}
 .pie-menu .acc{width:38px;height:38px;border-radius:8px;display:grid;place-items:center;color:var(--tenue)}
 .pie-menu .acc:hover{background:rgba(255,255,255,.08);color:var(--texto)}
-.pie-menu .acc.off:hover{background:var(--rosa);color:#fff}
+.pie-menu .acc.off{color:#ff5a6e;background:rgba(255,90,110,.12);border:1px solid rgba(255,90,110,.35)}
+.pie-menu .acc.off:hover{background:#e5484d;color:#fff}
 .pie-menu .acc svg{width:18px;height:18px}
 
 /* ---------- Notificación ---------- */
@@ -898,7 +899,7 @@ const ICONOS = {
   contacto:{color:"#4fd09a", svg:trazo('<path d="M21 3 10 14"/><path d="m21 3-7 18-4-7-7-4z"/>')},
   terminal:{color:"#aab4ff", svg:trazo('<path d="m5 8 4 4-4 4M12 17h7"/>')},
   chat:{color:"#b38cff", svg:trazo('<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M12 7.5l1 2.5 2.5 1-2.5 1-1 2.5-1-2.5-2.5-1 2.5-1z" fill="currentColor" stroke="none"/>')},
-  apagar:{color:"#9a9ca5", svg:SVG.off},
+  apagar:{color:"#ff5a6e", svg:SVG.off},   // rojo: cerrar sesión
 };
 
 /* ================= Apps ================= */
