@@ -2097,7 +2097,7 @@ function entrar(){
   document.body.classList.add('en-escritorio');
   setTimeout(() => {
     login.classList.remove('cargando');
-    if(!restaurarVentanas()) abrir('yo');   // si en la visita anterior había ventanas, las reabre
+    // El escritorio arranca limpio: no se abre ninguna ventana automáticamente
     setTimeout(mostrarBienvenida, 900);
   }, 450);
 }
