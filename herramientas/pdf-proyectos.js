@@ -14,7 +14,7 @@ const url = f => pathToFileURL(path.join(RAIZ, f)).href;
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const CORREOS_PDF = ['wilfrido@bsdservicios.mx'];   // correos extra que solo salen en el PDF
 // Tecnologías de la portada: [nombre, logo en img/logos/ o vacío]
-const STACK_PDF = [['Firebase','firebase.svg'],['SQL / SQLite','sqlite.svg'],['Linux','linux.svg'],['Ubuntu','ubuntu.svg'],['Docker','docker.svg'],['Caddy en Docker','caddy.svg'],['ufw',''],['NAS',''],['Cabeceras de seguridad','']];
+const STACK_PDF = [['Firebase','firebase.svg'],['Supabase','supabase.svg'],['SQL / SQLite','sqlite.svg'],['Linux','linux.svg'],['Ubuntu','ubuntu.svg'],['Docker','docker.svg'],['Caddy en Docker','caddy.svg'],['ufw',''],['NAS',''],['Cabeceras de seguridad','']];
 
 function html({PERFIL, PROYECTOS, CATEGORIAS}) {
   const hechos = PROYECTOS.filter(p => !p.proximo);
