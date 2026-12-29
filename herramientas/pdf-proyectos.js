@@ -26,7 +26,7 @@ function html({PERFIL, PROYECTOS, CATEGORIAS}) {
     const mitad = Math.max(1, Math.floor((p.modulos.length - 1) / 2));   // la primera lleva la descripción, así que menos módulos
     return [{...p, modulos: p.modulos.slice(0, mitad)},
             {...p, nombre: p.nombre + ' (continuación)', modulos: p.modulos.slice(mitad), texto: '', caso: null, cont: true}];
-  });
+  }).flatMap(p => p.arquitectura && !p.cont ? [p, {...p, arqSlide: true}] : [p]);   // arquitectura en su propia diapositiva
   const total = orden.length + 2;
   const pie = n => `<footer><span>${esc(PERFIL.nombre)} · Portafolio de proyectos</span><span>${n} / ${total}</span></footer>`;
 
@@ -50,6 +50,10 @@ function html({PERFIL, PROYECTOS, CATEGORIAS}) {
     ${pie(2)}</section>`;
 
   const diapositivas = orden.map((p, i) => {
+    if (p.arqSlide) return `<section class="slide arqs" style="--c:${p.color}">
+      <p class="eyebrow">${esc(p.nombre)} · Arquitectura</p><h2>Arquitectura actual</h2><p class="arq-intro">${esc(p.arquitectura.intro)}</p>
+      <div class="capas">${p.arquitectura.capas.map((c, n) => `<div class="capa"><small>${n + 1} · ${esc(c.rol)}</small><strong>${esc(c.nombre)}</strong><ul>${c.puntos.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>`).join('<i class="flecha">→</i>')}</div>
+      ${pie(i + 3)}</section>`;
     const puntos = p.modulos
       ? p.modulos.map(m => `<h4 class="mod">${esc(m.titulo)}</h4><ul>${m.puntos.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`).join('')
       : p.destacados ? `<ul>${p.destacados.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : '';
@@ -83,6 +87,19 @@ body{font-family:"Instrument Sans","Segoe UI",sans-serif;color:#e9ebf5;-webkit-p
 h1,h2,h3,h4{font-family:"Bricolage Grotesque","Segoe UI",sans-serif;letter-spacing:-.01em}
 .eyebrow{font-size:11pt;text-transform:uppercase;letter-spacing:.14em;color:#f2b33d;font-weight:600}
 footer{position:absolute;left:.6in;right:.6in;bottom:.32in;display:flex;justify-content:space-between;font-size:9pt;color:#7d808c;border-top:1px solid rgba(255,255,255,.08);padding-top:.12in}
+/* Arquitectura */
+.arqs{padding:.6in .6in 0}
+.arqs::before{content:"";position:absolute;left:0;top:0;bottom:0;width:.09in;background:var(--c)}
+.arqs h2{font-size:30pt;margin:.06in 0 .12in}
+.arqs .arq-intro{font-size:14pt;color:#b9bcc8;max-width:10.5in}
+.capas{display:flex;align-items:stretch;gap:.14in;margin-top:.45in}
+.capa{flex:1;padding:.25in .28in;border-radius:14px;border:1px solid rgba(255,255,255,.12);border-top:4px solid #f2b33d;background:rgba(255,255,255,.04)}
+.capa small{display:block;font-size:10pt;text-transform:uppercase;letter-spacing:.12em;color:#f2b33d;font-weight:600}
+.capa strong{display:block;font-family:"Bricolage Grotesque",sans-serif;font-size:19pt;margin:.06in 0 .14in}
+.capa ul{padding-left:1.1em;font-size:12.5pt;line-height:1.45}
+.capa li{margin:.08in 0}
+.capa li::marker{color:#f2b33d}
+.flecha{align-self:center;font-style:normal;font-size:22pt;color:#f2b33d}
 /* Portada */
 .portada .logo{position:absolute;right:-1.2in;top:50%;transform:translateY(-50%);width:7.4in;opacity:.05}
 .portada .pt{position:absolute;left:.9in;top:.85in;width:10.4in}

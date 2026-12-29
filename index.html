@@ -348,6 +348,12 @@ body.en-escritorio.fondo-imagen .fondo .logo{opacity:.5;filter:brightness(3) dro
 .destacados li::marker{color:rgba(242,179,61,.85)}
 .detalle .caso{margin-top:1.3rem;padding:.9rem 1.1rem;border-radius:12px;border:1px solid var(--linea);border-left:3px solid rgba(242,179,61,.75);background:rgba(255,255,255,.03)}
 .detalle .caso h4{margin-top:0}
+.arq-intro{margin:.3rem 0 .2rem}
+.arq{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:.7rem}
+.capa{padding:.85rem 1rem;border-radius:12px;border:1px solid var(--linea);border-top:3px solid rgba(242,179,61,.75);background:rgba(255,255,255,.03);font-size:.9em}
+.capa small{display:block;font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:#f2b33d}
+.capa strong{display:block;font-family:var(--display);font-size:1.02rem;margin:.2rem 0 .1rem}
+.capa .destacados{padding-left:1rem}
 .detalle .caso p{margin:.45rem 0;font-size:.92em;line-height:1.55}
 .detalle .privacidad{margin-top:1.2rem;padding:.7rem .9rem;border-radius:10px;border:1px solid rgba(63,182,139,.35);background:rgba(63,182,139,.07);font-size:.9em;line-height:1.5}
 
@@ -698,7 +704,21 @@ const PROYECTOS = [
   {id:"smart-operaciones", nombre:"Smart Operaciones", color:"#2563eb", cat:"operacion", corto:"Seguimiento de contratos y operación",
    imagen:"img/proyectos/smart-operaciones.jpg", url:"https://smart-operaciones-bsd.ai.studio/",
    texto:"Plataforma para gestionar la operación desde un solo lugar y dar seguimiento al ciclo de vida de los contratos, con información en tiempo real y analítica. Incluye módulos de finanzas, nóminas y presupuestos, y de contratos con DocuSign.",
-   tech:["Firebase","DocuSign Connect","Google AI Studio","JavaScript","Analítica"],
+   tech:["Google AI Studio","Google Cloud Run","Node.js","Express","Vite","Firebase Auth","Cloud Firestore","Firebase Storage","Firebase Cloud Messaging","DocuSign Connect","node-cron"],
+   arquitectura:{intro:"El sistema se divide en tres capas dentro de la infraestructura de Google, lo que permite un desarrollo ágil y la operación en la nube.",
+     capas:[
+       {nombre:"Google AI Studio", rol:"Desarrollo / origen", puntos:[
+         "Entorno donde se construyó y editó el código fuente inicial.",
+         "Generó la configuración base del proyecto.",
+         "Publicación directa a Google Cloud con el botón de deploy."]},
+       {nombre:"Google Cloud (Cloud Run)", rol:"Cómputo / deploy", puntos:[
+         "Ejecuta el contenedor de Node.js + Express y sirve el frontend compilado con Vite.",
+         "Aloja el webhook de DocuSign Connect, los endpoints de la API y las tareas programadas con node-cron.",
+         "Administra las variables secretas, como las credenciales de DocuSign."]},
+       {nombre:"Firebase", rol:"Datos / autenticación / almacenamiento", puntos:[
+         "Authentication: acceso de usuarios y sesiones.",
+         "Cloud Firestore: base de datos NoSQL en tiempo real.",
+         "Storage y Cloud Messaging: archivos y notificaciones push."]}]},
    modulos:[
      {titulo:"Finanzas, nóminas y presupuestos", puntos:[
        "Checklist de Nómina: seguimiento por cliente y por frecuencia (diaria, semanal, decenal, quincenal y mensual), con cierre automático diario a las 19:00 (hora de la Ciudad de México).",
@@ -1112,7 +1132,7 @@ function renderProyectos(el){
     atras.disabled = true;
     const f = filtro.toLowerCase();
     const res = PROYECTOS.filter(p => (!cat || p.cat === cat) &&
-      [p.nombre, p.corto, p.texto, ...p.tech, ...(p.destacados || []), ...(p.modulos || []).flatMap(m => [m.titulo, ...m.puntos])].join(' ').toLowerCase().includes(f));
+      [p.nombre, p.corto, p.texto, ...p.tech, ...(p.destacados || []), ...(p.modulos || []).flatMap(m => [m.titulo, ...m.puntos]), ...(p.arquitectura ? p.arquitectura.capas.flatMap(c => [c.nombre, ...c.puntos]) : [])].join(' ').toLowerCase().includes(f));
     pag.innerHTML = `<div class="cabecera"><div><h3>Proyectos</h3><p class="sub">Sistemas que he construido para la operación diaria.</p></div><a class="boton pdf" href="proyectos-wilfrido-becerril.pdf" download onclick="contar('descarga/pdf-proyectos', 'PDF de proyectos')">Descargar PDF ↓</a></div>
       <div class="filtros" role="group" aria-label="Filtrar por categoría">${CATEGORIAS.map(c => `<button data-cat="${c.id}" aria-pressed="${c.id === cat}">${c.nombre} <small>${c.id ? PROYECTOS.filter(p => p.cat === c.id).length : PROYECTOS.length}</small></button>`).join('')}</div>
       ${res.length ? `<div class="rejilla">${res.map(p => `
@@ -1130,6 +1150,7 @@ function renderProyectos(el){
       <p>${p.texto}</p>
       ${p.destacados ? `<h4>Lo que incluye</h4><ul class="destacados">${p.destacados.map(d => `<li>${d}</li>`).join('')}</ul>` : ''}
       ${p.modulos ? `<h4>Lo que incluye</h4>${p.modulos.map(m => `<h5 class="modulo">${m.titulo}</h5><ul class="destacados">${m.puntos.map(d => `<li>${d}</li>`).join('')}</ul>`).join('')}` : ''}
+      ${p.arquitectura ? `<h4>Arquitectura</h4><p class="arq-intro">${p.arquitectura.intro}</p><div class="arq">${p.arquitectura.capas.map((c, n) => `<div class="capa"><small>${n + 1} · ${c.rol}</small><strong>${c.nombre}</strong><ul class="destacados">${c.puntos.map(d => `<li>${d}</li>`).join('')}</ul></div>`).join('')}</div>` : ''}
       ${p.caso ? `<div class="caso"><h4>Caso técnico · ${p.caso.titulo}</h4>
         <p><b>Problema.</b> ${p.caso.problema}</p><p><b>Causa.</b> ${p.caso.causa}</p><p><b>Solución.</b> ${p.caso.solucion}</p></div>` : ''}
       ${p.privacidad ? `<p class="privacidad"><b>Privacidad por diseño.</b> ${p.privacidad}</p>` : ''}
