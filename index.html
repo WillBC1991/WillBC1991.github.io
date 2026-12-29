@@ -332,6 +332,8 @@ body.en-escritorio.fondo-imagen .fondo .logo{opacity:.5;filter:brightness(3) dro
 .detalle .visitar{margin-top:1.4rem}
 .detalle .interno{margin-top:1.2rem;padding:.7rem .9rem;border-radius:10px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);font-size:.9em;opacity:.9}
 .vacio{padding:40px 0;color:var(--tenue)}
+.proximo{display:inline-block;margin-top:6px;padding:3px 9px;border-radius:999px;font-style:normal;font-size:.72rem;font-weight:600;letter-spacing:.02em;color:#f2b33d;background:rgba(242,179,61,.12);border:1px solid rgba(242,179,61,.45)}
+.detalle .proximo{margin:0 0 .4rem}
 .filtros{display:flex;gap:6px;margin-top:1rem;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
 .filtros::-webkit-scrollbar{display:none}
 .filtros button{flex:none;padding:6px 12px;border-radius:999px;border:1px solid var(--linea);background:rgba(255,255,255,.03);color:#dfe2f3;font:inherit;font-size:.8rem;cursor:pointer;white-space:nowrap}
@@ -691,8 +693,19 @@ const PROYECTOS = [
    tech:["Firebase","Firestore","Google AI Studio","Google Cloud Run","Inteligencia artificial"]},
   {id:"smart-operaciones", nombre:"Smart Operaciones", color:"#2563eb", cat:"operacion", corto:"Seguimiento de contratos y operación",
    imagen:"img/proyectos/smart-operaciones.jpg", url:"https://smart-operaciones-bsd.ai.studio/",
-   texto:"Plataforma para gestionar la operación desde un solo lugar y dar seguimiento al ciclo de vida de los contratos, con información en tiempo real y analítica. Incluye el módulo de Llamadas de Calidad, integrado con la API de Zoom Phone para registrar y evaluar llamadas, y el módulo Presupuesto Nomen para el control del presupuesto.",
-   tech:["Firebase","Zoom Phone API","Google AI Studio","JavaScript","Analítica"]},
+   texto:"Plataforma para gestionar la operación desde un solo lugar y dar seguimiento al ciclo de vida de los contratos, con información en tiempo real y analítica. Incluye módulos de finanzas, nóminas y presupuestos, y de contratos con DocuSign.",
+   tech:["Firebase","DocuSign Connect","Google AI Studio","JavaScript","Analítica"],
+   modulos:[
+     {titulo:"Finanzas, nóminas y presupuestos", puntos:[
+       "Checklist de Nómina: seguimiento por cliente y por frecuencia (diaria, semanal, decenal, quincenal y mensual), con cierre automático diario a las 19:00 (hora de la Ciudad de México).",
+       "Presupuesto: motor persistente para varias marcas (Nomen, Inntec y Proveedores), con acumulado, historial, cruce de fondeos y sincronización con el Checklist de Nómina.",
+       "Cash Flow: control del flujo de efectivo, exclusivo para el rol de SuperAdmin."]},
+     {titulo:"Contratos D&G y altas/cambios", puntos:[
+       "Módulo D&G: control de contratos y fechas límite, migración de razón social, tablero, clientes y ejecutivos, con seguimiento automático de firmas vía DocuSign Connect.",
+       "Módulo de altas y cambios: importación masiva desde Excel o Nomen, columnas configurables y filtros por rango de fechas."]}]},
+  {id:"llamadas-calidad", nombre:"Llamadas de Calidad", color:"#0b5cff", cat:"operacion", proximo:"2027", corto:"Registro y evaluación de llamadas con Zoom Phone",
+   texto:"Proyecto en puerta para 2027: sistema integrado con la API de Zoom Phone para registrar las llamadas del equipo y evaluar su calidad desde un solo lugar.",
+   tech:["Zoom Phone API","JavaScript","Analítica"]},
   {id:"smart-signage", nombre:"Smart Signage", color:"#2563eb", cat:"operacion", corto:"Reproducción de pantallas en el corporativo",
    imagen:"img/proyectos/smart-signage.jpg", interno:true,
    texto:"Sistema de señalización digital para las pantallas del corporativo: un panel administrativo con acceso por roles para publicar y programar contenido (felicitaciones por aniversario laboral, avisos, reloj y frases) que se reproduce en vivo en recepción.",
@@ -714,7 +727,7 @@ const PROYECTOS = [
      solucion:"Al generar cada factura se escribe, junto con la fórmula, su resultado correcto (subtotal, IVA y total). Se comprobó en el XML del archivo que trae los valores esperados."}},
   {id:"inntec-consulta", nombre:"Inntec consulta", color:"#e0a526", cat:"finanzas", corto:"Consulta de tarjetas por cliente y plataforma",
    interno:true,
-   texto:"Consulta web sobre una base de más de 18 mil tarjetas, con filtros por columna, totales por plataforma que se pueden pulsar y descarga en CSV de lo filtrado. Servicio de solo lectura con acceso por usuario y contraseña, disponible solo en la red interna.",
+   texto:"Consulta web sobre la base de tarjetas por cliente y plataforma, con filtros por columna, totales por plataforma que se pueden pulsar y descarga en CSV de lo filtrado. Servicio de solo lectura con acceso por usuario y contraseña, disponible solo en la red interna.",
    tech:["Claude Code","Python","SQLite","API de solo lectura","Caddy","Ubuntu","CSV"]},
   {id:"smart-lector", nombre:"Smart Lector", color:"#e4572e", cat:"rh", corto:"De imagen de una tabla a Excel con OCR",
    interno:true,
@@ -1064,7 +1077,7 @@ function renderYo(el){
     <div class="cifras">
       <div><b>${new Date().getFullYear() - INICIO_TI}</b><span>Años en TI</span></div>
       <div><b>${CERTIFICACIONES.length}</b><span>Certificaciones</span></div>
-      <div><b>${PROYECTOS.length}</b><span>Sistemas internos</span></div>
+      <div><b>${PROYECTOS.filter(p => !p.proximo).length}</b><span>Sistemas internos</span></div>
     </div>
     <h4>Con qué trabajo</h4>
     <div class="chips">${STACK.map(s=>`<span class="chip">${s}</span>`).join('')}</div>
@@ -1100,7 +1113,7 @@ function renderProyectos(el){
       <div class="filtros" role="group" aria-label="Filtrar por categoría">${CATEGORIAS.map(c => `<button data-cat="${c.id}" aria-pressed="${c.id === cat}">${c.nombre} <small>${c.id ? PROYECTOS.filter(p => p.cat === c.id).length : PROYECTOS.length}</small></button>`).join('')}</div>
       ${res.length ? `<div class="rejilla">${res.map(p => `
         <button class="tarjeta" data-id="${p.id}">${mock(p)}
-          <div class="info"><strong>${p.nombre}</strong><span>${p.corto}</span></div></button>`).join('')}</div>`
+          <div class="info"><strong>${p.nombre}</strong>${p.proximo ? `<em class="proximo">Próximamente · ${p.proximo}</em>` : ''}<span>${p.corto}</span></div></button>`).join('')}</div>`
       : `<p class="vacio">No hay proyectos que coincidan con “${filtro}”. Prueba con “Firebase” o “API”.</p>`}`;
     pag.querySelectorAll('.tarjeta').forEach(t => t.onclick = () => detalle(t.dataset.id));
     pag.querySelectorAll('.filtros button').forEach(b => b.onclick = () => { cat = b.dataset.cat; lista(input.value); });
@@ -1109,7 +1122,7 @@ function renderProyectos(el){
     const p = PROYECTOS.find(x => x.id === id);
     contar('proyecto/' + id, p.nombre);
     atras.disabled = false;
-    pag.innerHTML = `<div class="detalle">${mock(p, true)}<h3>${p.nombre}</h3><p class="sub">${p.corto}</p>
+    pag.innerHTML = `<div class="detalle">${mock(p, true)}<h3>${p.nombre}</h3>${p.proximo ? `<em class="proximo">Próximamente · ${p.proximo}</em>` : ''}<p class="sub">${p.corto}</p>
       <p>${p.texto}</p>
       ${p.destacados ? `<h4>Lo que incluye</h4><ul class="destacados">${p.destacados.map(d => `<li>${d}</li>`).join('')}</ul>` : ''}
       ${p.modulos ? `<h4>Lo que incluye</h4>${p.modulos.map(m => `<h5 class="modulo">${m.titulo}</h5><ul class="destacados">${m.puntos.map(d => `<li>${d}</li>`).join('')}</ul>`).join('')}` : ''}
@@ -1359,12 +1372,12 @@ function responderLocal(pregunta){
     case 'cursos': return `Cursos y diplomados de Will:\n${lista(CURSOS, c => `${c.titulo} · ${c.institucion} (${c.fecha.slice(0,4)})`)}\n\nMás en [[certificaciones|Certificaciones]].`;
     case 'formacion': return `Formación de Will:\n${lista(FORMACION, f => `${f.titulo} · ${f.lugar} (${f.periodo})`)}\n\nY ${CERTIFICACIONES.length} certificaciones profesionales; míralas en [[certificaciones|Certificaciones]].`;
     case 'habilidades': return `Con lo que trabaja Will: ${STACK.join(', ')}.\n\nEn gestión: ITIL, ISO 27001, PMP, Scrum y Six Sigma. Más en [[cv|Currículum]].`;
-    case 'proyectos': return `Will ha construido ${PROYECTOS.length} sistemas:\n${lista(PROYECTOS, p => `${p.nombre}: ${p.corto}`)}\n\nPregúntame por cualquiera (por ejemplo "¿Qué es ${PROYECTOS[0].nombre}?") o ábrelos en [[proyectos|Proyectos]].`;
+    case 'proyectos': return `Will ha construido ${PROYECTOS.filter(p => !p.proximo).length} sistemas:\n${lista(PROYECTOS, p => `${p.nombre}: ${p.corto}`)}\n\nPregúntame por cualquiera (por ejemplo "¿Qué es ${PROYECTOS[0].nombre}?") o ábrelos en [[proyectos|Proyectos]].`;
     case 'experiencia': {
       const [actual, ...antes] = EXPERIENCIA;
       return `Will tiene ${anosTI()} años en TI. Desde 2017 está en ${actual.lugar}, donde empezó como Coordinador de Infraestructura de TI y hoy es ${actual.puesto}: dirige el desarrollo de herramientas internas, los sistemas de RH, la infraestructura, el soporte y la mejora continua, con base en ITIL y SLAs e impulsando ISO 27001.\n\nAntes:\n${lista(antes, e => `${e.periodo} · ${e.puesto} · ${e.lugar}`)}\n\nCompleto en [[cv|Currículum]].`;
     }
-    case 'quien': return `${PERFIL.nombre} es ${PERFIL.puesto} en ${PERFIL.empresa}, con ${anosTI()} años en TI. Ha construido ${PROYECTOS.length} sistemas internos (ITSM, PMO, RH, contabilidad, operaciones) y tiene ${CERTIFICACIONES.length} certificaciones, entre ellas PMP, ITIL 4 e ISO 27001. Más en [[yo|Sobre mí]].`;
+    case 'quien': return `${PERFIL.nombre} es ${PERFIL.puesto} en ${PERFIL.empresa}, con ${anosTI()} años en TI. Ha construido ${PROYECTOS.filter(p => !p.proximo).length} sistemas internos (ITSM, PMO, RH, contabilidad, operaciones) y tiene ${CERTIFICACIONES.length} certificaciones, entre ellas PMP, ITIL 4 e ISO 27001. Más en [[yo|Sobre mí]].`;
   }
   return `Esa no la tengo 🤔. Puedo contarte de:\n- su experiencia y puesto actual\n- los sistemas que ha construido\n- sus certificaciones y cursos\n- cómo contactarlo\n\nPara cualquier otra cosa, escríbele a ${PERFIL.correo}.`;
 }
@@ -1481,7 +1494,7 @@ Comandos secretos para divertirte: ${c('matrix')} · ${c('neofetch')} · ${c('su
       const info = [`<span class="w">will</span>@<span class="w">bsd</span>`, '-----------',
         `<span class="w">SO</span>      Will 1.0 (en tu navegador)`, `<span class="w">Puesto</span>  ${PERFIL.puesto}`,
         `<span class="w">Empresa</span> ${PERFIL.empresa}`, `<span class="w">Uptime</span>  ${new Date().getFullYear() - INICIO_TI} años en TI`,
-        `<span class="w">Sistemas</span> ${PROYECTOS.length} · <span class="w">Certs</span> ${CERTIFICACIONES.length}`,
+        `<span class="w">Sistemas</span> ${PROYECTOS.filter(p => !p.proximo).length} · <span class="w">Certs</span> ${CERTIFICACIONES.length}`,
         `<span class="w">Pantalla</span> ${innerWidth}×${innerHeight} · <span class="w">Tema</span> Noche estrellada`];
       return logo.map((l, i) => `<span class="w">${l}</span>   ${info[i]}`).join('\n');
     },
