@@ -633,7 +633,7 @@ const FONDOS = [
 ];
 
 const INICIO_TI = 2014;   // primer puesto en TI (Instituto Mexicano del Petróleo, abril 2014)
-const STACK = ["Firebase","Firestore","Firebase Auth","JavaScript","HTML / CSS","Google AI Studio","Gemini API","Zoom Phone API","BioTime API","Excel / SheetJS","Mejora continua","Documentación de procesos"];
+const STACK = ["Firebase","Firestore","Firebase Auth","JavaScript","HTML / CSS","Google AI Studio","Gemini API","Zoom Phone API","BioTime API","Excel / SheetJS","Claude Code","Google Cloud Run","Python","Node.js","SQLite","Caddy","Docker","Ubuntu / Linux","Tesseract.js (OCR)","Microsoft 365","Mejora continua","Documentación de procesos"];
 
 const PROYECTOS = [
   {id:"smart-support", nombre:"Smart Support", color:"#ef7d3c", corto:"Sistema de gestión ITSM para la mesa de servicio",
@@ -647,7 +647,7 @@ const PROYECTOS = [
   {id:"smart-rh", nombre:"Smart RH", color:"#3fb68b", corto:"Intranet de autoservicio para Recursos Humanos",
    imagen:"img/proyectos/smart-rh.jpg", interno:true,
    texto:"Portal interno donde los colaboradores consultan y gestionan trámites de RH sin depender de correos ni hojas sueltas. Prototipo construido sobre Firebase con acceso por roles. Incluye el módulo de Incidencias BioTime, integrado por API con BioTime Cloud para cruzar las checadas biométricas contra las incidencias y eliminar el cruce manual en Excel.",
-   tech:["Firebase","Firestore","Auth por roles","JavaScript","BioTime API"]},
+   tech:["Claude Code","Firebase","Firestore","Auth por roles","JavaScript","BioTime API","Python","Caddy","Ubuntu","Microsoft 365"]},
   {id:"clip-bsd", nombre:"Clip-BSD", color:"#ff7a00", corto:"CRM de transacciones de terminales por sucursal",
    imagen:"img/proyectos/clip-bsd.jpg", url:"https://clip-bsd.ai.studio/",
    texto:"Portal empresarial para la conciliación bancaria, el control de comisiones y el historial de transacciones de las terminales de cobro de cada sucursal, con filtros, totales y seguimiento en tiempo real.",
@@ -663,7 +663,31 @@ const PROYECTOS = [
   {id:"smart-signage", nombre:"Smart Signage", color:"#2563eb", corto:"Reproducción de pantallas en el corporativo",
    imagen:"img/proyectos/smart-signage.jpg", interno:true,
    texto:"Sistema de señalización digital para las pantallas del corporativo: un panel administrativo con acceso por roles para publicar y programar contenido (felicitaciones por aniversario laboral, avisos, reloj y frases) que se reproduce en vivo en recepción.",
-   tech:["Señalización digital","Node.js","Panel administrativo","Control de roles","Tiempo real"]},
+   tech:["Claude Code","Señalización digital","Node.js","Panel administrativo","Control de roles","Tiempo real"]},
+  {id:"bid-capital", nombre:"BID Capital", color:"#0ea5a4", corto:"Conversión de nóminas a facturas",
+   interno:true,
+   texto:"Página que convierte nóminas en facturas de Excel con el formato del cliente: lee varios tipos de nómina, genera una factura por empresa y las descarga en ZIP, con carga masiva. Valida los totales y busca cada razón social en el catálogo, con coincidencia aproximada o selección manual. Las nóminas se procesan solo en el navegador y nunca se suben al servidor; un historial guarda únicamente metadatos de cada carga y descarga.",
+   tech:["Claude Code","JavaScript","Excel","Catálogo SAT","Python","SQLite","Caddy","Ubuntu","Privacidad por diseño"]},
+  {id:"inntec-consulta", nombre:"Inntec consulta", color:"#e0a526", corto:"Consulta de tarjetas por cliente y plataforma",
+   interno:true,
+   texto:"Consulta web sobre una base de más de 18 mil tarjetas, con filtros por columna, totales por plataforma que se pueden pulsar y descarga en CSV de lo filtrado. Servicio de solo lectura con acceso por usuario y contraseña, disponible solo en la red interna.",
+   tech:["Claude Code","Python","SQLite","API de solo lectura","Caddy","Ubuntu","CSV"]},
+  {id:"smart-lector", nombre:"Smart Lector", color:"#e4572e", corto:"De imagen de una tabla a Excel con OCR",
+   interno:true,
+   texto:"Convierte la foto o captura de una tabla en un archivo de Excel. Detecta columnas y filas, lee cada celda con OCR y valida la suma contra el total, avisando diferencias de centavos. Todo corre en el navegador: la imagen nunca sale de la red.",
+   tech:["Claude Code","Tesseract.js","OCR","ExcelJS","JavaScript","Caddy"]},
+  {id:"fondo-ahorro", nombre:"Fondo de Ahorro", color:"#16a34a", corto:"Acumulado del fondo de ahorro por quincena",
+   interno:true,
+   texto:"Sistema para llevar el acumulado del fondo de ahorro: carga los layouts por razón social y quincena, guarda notas por empleado y registra cada cambio en una auditoría con historial de layouts, notas y correos. Quitar un layout lo desactiva sin borrarlo.",
+   tech:["Claude Code","Python","SQLite","Nómina","Auditoría","Caddy","Ubuntu"]},
+  {id:"camino-del-sol", nombre:"Reporte Camino del Sol", color:"#f59e0b", corto:"Reporte de nóminas a Excel",
+   interno:true,
+   texto:"Página que procesa nóminas en el navegador y genera el reporte en Excel, eligiendo la pestaña según el archivo. La lista de facturas es editable (importe automático o fijado a mano) y el avance se guarda en el navegador para retomarlo después.",
+   tech:["Claude Code","JavaScript","Excel","localStorage","Nómina","Caddy"]},
+  {id:"panel-admin", nombre:"Panel administrativo", color:"#64748b", corto:"Monitoreo del estado de todos los sistemas",
+   interno:true,
+   texto:"Panel de solo lectura para ver de un vistazo el estado de todos los proyectos del servidor: disponibilidad de cada sitio, servicios, tareas programadas, respaldos, carga, memoria y disco. Genera alertas cuando algo no responde o falta espacio, y no muestra datos personales, solo estados y conteos.",
+   tech:["Claude Code","Python","Monitoreo","Alertas","Ubuntu / systemd","Caddy","Docker"]},
 ];
 
 const EXPERIENCIA = [

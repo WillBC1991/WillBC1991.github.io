@@ -28,6 +28,12 @@ export const PERFIL = `
 - Smart Contabilidad: CRM con inteligencia artificial para el equipo contable; registra la jornada laboral y muestra el avance del equipo en tiempo real. Firebase, Google AI Studio, Cloud Run.
 - Smart Operaciones: gestión de la operación y del ciclo de vida de los contratos, con analítica. Incluye Llamadas de Calidad integrado con la API de Zoom Phone.
 - Smart Signage: señalización digital para las pantallas del corporativo; panel administrativo con acceso por roles para publicar y programar contenido (aniversarios laborales, avisos, reloj y frases) que se reproduce en vivo en recepción. Node.js, tiempo real. Uso interno.
+- BID Capital (uso interno): convierte nóminas en facturas de Excel con el formato del cliente; una factura por empresa, descarga en ZIP y carga masiva; valida totales y busca cada razón social en el catálogo. Las nóminas se procesan solo en el navegador; el historial guarda solo metadatos.
+- Inntec consulta (uso interno): consulta de más de 18 mil tarjetas con filtros, totales por plataforma y descarga CSV; solo lectura, con usuario y contraseña, solo en la red interna.
+- Smart Lector (uso interno): convierte la imagen de una tabla en Excel con OCR (Tesseract.js, ExcelJS) y valida la suma contra el total; todo corre en el navegador.
+- Fondo de Ahorro (uso interno): acumulado del fondo de ahorro por razón social y quincena, notas por empleado, auditoría e historial.
+- Reporte Camino del Sol (uso interno): procesa nóminas en el navegador y genera el reporte en Excel; lista de facturas editable y avance guardado en el navegador.
+- Panel administrativo (uso interno): panel de solo lectura con el estado de todos los proyectos del servidor (sitios, servicios, tareas, respaldos, carga, memoria, disco) y alertas; sin datos personales.
 
 ## Certificaciones
 - PMP – Profesional en Dirección de Proyectos (PMI, 2025).
