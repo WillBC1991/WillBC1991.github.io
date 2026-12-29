@@ -23,12 +23,11 @@ export const PERFIL = `
 ## Proyectos (sistemas que ha construido)
 - Smart Support: plataforma ITSM para la mesa de servicio. Centraliza solicitudes de soporte, automatiza los flujos de atención y deja trazabilidad. Roles con permisos separados, autenticación obligatoria, desplegada en la nube. Tecnologías: ITSM/ITIL, Firebase Auth, Firestore, Google Cloud Run. Sitio: https://www.smartsupport.com.mx
 - Smart Core: PMO (oficina de gestión de proyectos) para controlar proyectos y procesos desde un solo lugar, con acceso por usuario y reportes en PDF y Excel. Google Cloud Run.
-- Smart RH: intranet de autoservicio para Recursos Humanos (prototipo en Firebase con acceso por roles).
+- Smart RH: intranet de autoservicio para Recursos Humanos (prototipo en Firebase con acceso por roles). Incluye el módulo de Incidencias BioTime: integración por API con BioTime Cloud que cruza checadas biométricas contra incidencias y elimina el cruce manual en Excel.
 - Clip-BSD: CRM para conciliación bancaria, control de comisiones e historial de transacciones de las terminales de cobro de cada sucursal. Firebase, Google AI Studio, dashboards.
 - Smart Contabilidad: CRM con inteligencia artificial para el equipo contable; registra la jornada laboral y muestra el avance del equipo en tiempo real. Firebase, Google AI Studio, Cloud Run.
 - Smart Operaciones: gestión de la operación y del ciclo de vida de los contratos, con analítica. Incluye Llamadas de Calidad integrado con la API de Zoom Phone.
-- Incidencias BioTime: integración por API con BioTime Cloud que cruza checadas biométricas contra incidencias y elimina el cruce manual en Excel.
-- Extractor de asistencia: herramienta web que lee reportes de asistencia en PDF de distintos distribuidores y los exporta a Excel listos para nómina (PDF.js, SheetJS).
+- Smart Signage: señalización digital para las pantallas del corporativo; panel administrativo con acceso por roles para publicar y programar contenido (aniversarios laborales, avisos, reloj y frases) que se reproduce en vivo en recepción. Node.js, tiempo real. Uso interno.
 
 ## Certificaciones
 - PMP – Profesional en Dirección de Proyectos (PMI, 2025).
