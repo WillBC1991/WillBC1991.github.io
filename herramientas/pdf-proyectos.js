@@ -13,6 +13,8 @@ const {pathToFileURL} = require('url');
 const url = f => pathToFileURL(path.join(RAIZ, f)).href;
 const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 const CORREOS_PDF = ['wilfrido@bsdservicios.mx'];   // correos extra que solo salen en el PDF
+// Tecnologías de la portada: [nombre, logo en img/logos/ o vacío]
+const STACK_PDF = [['Firebase','firebase.svg'],['SQL / SQLite','sqlite.svg'],['Linux','linux.svg'],['Ubuntu','ubuntu.svg'],['Docker','docker.svg'],['Caddy en Docker','caddy.svg'],['ufw',''],['NAS',''],['Cabeceras de seguridad','']];
 
 function html({PERFIL, PROYECTOS, CATEGORIAS}) {
   const hechos = PROYECTOS.filter(p => !p.proximo);
@@ -38,6 +40,7 @@ function html({PERFIL, PROYECTOS, CATEGORIAS}) {
       <div class="con"><span>Desarrollado con</span>
         <div class="marca"><img src="${url('img/logos/claude.svg')}" alt=""><b>Claude</b></div>
         <div class="marca"><img src="${url('img/logos/google-antigravity.png')}" alt=""><b>Google Antigravity</b></div></div>
+      <div class="con stack"><span>Tecnologías</span><div class="pills">${STACK_PDF.map(([n, l]) => `<div class="marca">${l ? `<img src="${url('img/logos/' + l)}" alt="">` : '<i class="pt-dot"></i>'}<b>${esc(n)}</b></div>`).join('')}</div></div>
     </div>
     ${pie(1)}</section>`;
 
@@ -82,8 +85,8 @@ h1,h2,h3,h4{font-family:"Bricolage Grotesque","Segoe UI",sans-serif;letter-spaci
 footer{position:absolute;left:.6in;right:.6in;bottom:.32in;display:flex;justify-content:space-between;font-size:9pt;color:#7d808c;border-top:1px solid rgba(255,255,255,.08);padding-top:.12in}
 /* Portada */
 .portada .logo{position:absolute;right:-1.2in;top:50%;transform:translateY(-50%);width:7.4in;opacity:.05}
-.portada .pt{position:absolute;left:.9in;top:1.35in;width:8.6in}
-.portada h1{font-size:44pt;line-height:1.04;margin:.18in 0 .22in;font-weight:700}
+.portada .pt{position:absolute;left:.9in;top:.85in;width:10.4in}
+.portada h1{max-width:8.6in;font-size:44pt;line-height:1.04;margin:.18in 0 .22in;font-weight:700}
 .portada .lead{font-size:16pt;color:#b9bcc8;line-height:1.4}
 .autor{display:flex;gap:.22in;align-items:center;margin-top:.6in}
 .autor img{width:.95in;height:.95in;border-radius:50%;object-fit:cover;border:2px solid rgba(242,179,61,.6)}
@@ -94,6 +97,14 @@ footer{position:absolute;left:.6in;right:.6in;bottom:.32in;display:flex;justify-
 .marca{display:flex;align-items:center;gap:.1in;padding:.09in .2in;border-radius:999px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04)}
 .marca img{height:.32in;width:.32in;object-fit:contain}
 .marca b{font-family:"Bricolage Grotesque",sans-serif;font-size:13pt;font-weight:600}
+.con.stack{margin-top:.22in;align-items:flex-start}
+.con.stack>span{width:2in;flex:none;padding-top:.08in}
+.pills{display:flex;flex-wrap:wrap;gap:.1in;width:8.3in}
+.pills .marca{padding:.05in .14in;gap:.07in}
+.pills .marca img{height:.2in;width:.2in}
+.pills .marca b{font-size:10.5pt;font-weight:500}
+.pt-dot{width:.08in;height:.08in;border-radius:50%;background:#f2b33d}
+.con:not(.stack)>span{width:2in;flex:none}
 /* Índice */
 .indice{padding:.6in .6in 0}
 .indice h2{font-size:28pt;margin:.06in 0 .3in}
