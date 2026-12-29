@@ -340,6 +340,7 @@ body.en-escritorio.fondo-imagen .fondo .logo{opacity:.5;filter:brightness(3) dro
 .filtros button[aria-pressed="true"]{background:rgba(242,179,61,.16);border-color:rgba(242,179,61,.7);color:#fff}
 .destacados{margin:.4rem 0 0;padding-left:1.15rem;line-height:1.55}
 .destacados li{margin:.3rem 0}
+.detalle h5.modulo{margin:1rem 0 .2rem;font-size:.92rem;font-weight:600;color:#f2b33d}
 .destacados li::marker{color:rgba(242,179,61,.85)}
 .detalle .caso{margin-top:1.3rem;padding:.9rem 1.1rem;border-radius:12px;border:1px solid var(--linea);border-left:3px solid rgba(242,179,61,.75);background:rgba(255,255,255,.03)}
 .detalle .caso h4{margin-top:0}
@@ -659,15 +660,27 @@ const PROYECTOS = [
    tech:["PMO","Gestión de proyectos","Google Cloud Run","Reportes PDF / Excel"]},
   {id:"smart-rh", nombre:"Smart RH", color:"#3fb68b", cat:"rh", corto:"Intranet de autoservicio para Recursos Humanos",
    imagen:"img/proyectos/smart-rh.jpg", interno:true,
-   texto:"Portal interno donde los colaboradores consultan y gestionan trámites de RH sin depender de correos ni hojas sueltas. Prototipo construido sobre Firebase con acceso por roles. Incluye el módulo de Incidencias BioTime, integrado por API con BioTime Cloud para cruzar las checadas biométricas contra las incidencias y eliminar el cruce manual en Excel.",
-   tech:["Claude Code","Firebase","Firestore","Auth por roles","JavaScript","BioTime API","Python","Caddy","Ubuntu","Microsoft 365"],
-   destacados:[
-     "Altas automáticas: quien aparece en BioTime sin ficha en Smart RH se da de alta solo.",
-     "Bajas sincronizadas: al confirmar una baja en Smart RH se registra en BioTime, validando que el código, la fecha y el nombre coincidan antes de aplicarla.",
-     "Aviso diario por correo (lunes a viernes) de colaboradores sin checadas, que respeta festivos, vacaciones, home office y colaboradores externos.",
-     "Calendario de días no laborables que se actualiza en todos los navegadores sin duplicar fechas.",
-     "Portal con cuentas por rol y contraseñas temporales cifradas que solo se envían por correo al usuario."],
-   privacidad:"Los avisos nunca escriben nombres en pantalla ni en registros: solo conteos, y el detalle va en un Excel adjunto al correo interno."},
+   texto:"Aplicación de Recursos Humanos que concentra en un solo lugar la asistencia con el reloj checador BioTime, las bajas, vacaciones, home office y justificaciones, más un portal con cuentas por rol. Funciona en el servidor interno de la empresa con un entorno de previo para probar cada cambio antes de publicarlo. Incluye el módulo de Incidencias BioTime, que cruza las checadas biométricas contra las incidencias y elimina el cruce manual en Excel.",
+   tech:["Claude Code","JavaScript","BioTime API","Python","systemd","Caddy","Ubuntu","Microsoft 365","Firebase","Auth por roles"],
+   modulos:[
+     {titulo:"Integración con BioTime", puntos:[
+       "Asistencia por mes que se actualiza sola; el panel muestra la fecha de la última actualización.",
+       "Altas automáticas: quien aparece en BioTime sin ficha en Smart RH se da de alta solo, y su fecha de ingreso se corrige con la primera checada real.",
+       "Baja automática: al confirmar una baja en Smart RH se registra en BioTime. Solo se aplica si ya existe la baja con el mismo código y fecha, y si el nombre coincide; si no, se rechaza.",
+       "Resolución de vínculos entre el código del reloj y el colaborador, por ejemplo cuando un código se reasigna a otra persona."]},
+     {titulo:"Aviso diario de colaboradores sin checadas", puntos:[
+       "Tarea programada de lunes a viernes a las 8:30.",
+       "Detecta a quien lleva 5 días hábiles sin checar, tomando en cuenta los festivos y excluyendo bajas, vacaciones y home office.",
+       "Envía el correo por Microsoft 365 solo si hay personas nuevas o pasaron 15 días desde el último aviso, para no saturar.",
+       "Los colaboradores externos que no checan se marcan aparte y no generan alertas."]},
+     {titulo:"Asistencia y calendario", puntos:[
+       "Días no laborables configurados por defecto y propagados a las configuraciones ya guardadas mediante una migración que se aplica una sola vez y no duplica fechas.",
+       "Festivos oficiales de 2027 ya cargados y verificados con una prueba de la migración.",
+       "Soporte para días con horario de salida especial."]},
+     {titulo:"Portal y correos", puntos:[
+       "Cuentas por rol con contraseñas temporales cifradas (PBKDF2-SHA256 con sal aleatoria) que solo se envían por correo al usuario; no se guardan ni se muestran.",
+       "Plantilla HTML aprobada para los avisos a RH, con secciones, tabla de cambios y pie de aviso."]}],
+   privacidad:"Los avisos nunca escriben nombres en pantalla ni en registros: solo conteos, y el detalle va en un Excel adjunto al correo interno. Los correos solo se envían a direcciones de la empresa."},
   {id:"clip-bsd", nombre:"Clip-BSD", color:"#ff7a00", cat:"finanzas", corto:"CRM de transacciones de terminales por sucursal",
    imagen:"img/proyectos/clip-bsd.jpg", url:"https://clip-bsd.ai.studio/",
    texto:"Portal empresarial para la conciliación bancaria, el control de comisiones y el historial de transacciones de las terminales de cobro de cada sucursal, con filtros, totales y seguimiento en tiempo real.",
@@ -678,7 +691,7 @@ const PROYECTOS = [
    tech:["Firebase","Firestore","Google AI Studio","Google Cloud Run","Inteligencia artificial"]},
   {id:"smart-operaciones", nombre:"Smart Operaciones", color:"#2563eb", cat:"operacion", corto:"Seguimiento de contratos y operación",
    imagen:"img/proyectos/smart-operaciones.jpg", url:"https://smart-operaciones-bsd.ai.studio/",
-   texto:"Plataforma para gestionar la operación desde un solo lugar y dar seguimiento al ciclo de vida de los contratos, con información en tiempo real y analítica. Incluye el módulo de Llamadas de Calidad, integrado con la API de Zoom Phone para registrar y evaluar llamadas.",
+   texto:"Plataforma para gestionar la operación desde un solo lugar y dar seguimiento al ciclo de vida de los contratos, con información en tiempo real y analítica. Incluye el módulo de Llamadas de Calidad, integrado con la API de Zoom Phone para registrar y evaluar llamadas, y el módulo Presupuesto Nomen para el control del presupuesto.",
    tech:["Firebase","Zoom Phone API","Google AI Studio","JavaScript","Analítica"]},
   {id:"smart-signage", nombre:"Smart Signage", color:"#2563eb", cat:"operacion", corto:"Reproducción de pantallas en el corporativo",
    imagen:"img/proyectos/smart-signage.jpg", interno:true,
@@ -717,6 +730,17 @@ const PROYECTOS = [
    texto:"Página que procesa nóminas en el navegador y genera el reporte en Excel, eligiendo la pestaña según el archivo. La lista de facturas es editable (importe automático o fijado a mano) y el avance se guarda en el navegador para retomarlo después.",
    tech:["Claude Code","JavaScript","Excel","localStorage","Nómina","Caddy"],
    privacidad:"Las nóminas se procesan en el navegador; no se suben archivos al servidor."},
+  {id:"devek", nombre:"Devek", color:"#c2410c", cat:"rh", corto:"Acumulado de provisión de aguinaldo por persona",
+   interno:true,
+   texto:"Sistema que acumula la provisión de aguinaldo de cada colaborador a lo largo del año. Se sueltan en la página los Excel de nómina de cada quincena (varios a la vez) y la página lee en el navegador la hoja de seguridad social de cada empresa y su columna de provisión de aguinaldo, para acumularla por quincena y por persona.",
+   tech:["Claude Code","JavaScript","Excel (.xlsx / .xlsm)","Nómina","Historial","Caddy","Ubuntu"],
+   destacados:[
+     "Carga por arrastre de varios archivos de nómina a la vez, uno por quincena.",
+     "Vista por quincena: lo cargado en cada quincena de la empresa y el año elegidos.",
+     "Vista por colaborador: el acumulado de cada persona con su detalle quincena por quincena.",
+     "Historial de quién cargó o borró información, con fecha, hora y acción.",
+     "Filtros por empresa, año e ID o nombre, y exportación a Excel."],
+   privacidad:"Los Excel de nómina se leen en el navegador del usuario y el sistema solo está disponible en la red interna."},
   {id:"panel-admin", nombre:"Panel administrativo", color:"#64748b", cat:"ti", corto:"Monitoreo del estado de todos los sistemas",
    interno:true,
    texto:"Panel de solo lectura para ver de un vistazo el estado de todos los proyectos del servidor: disponibilidad de cada sitio, servicios, tareas programadas, respaldos, carga, memoria y disco. Genera alertas cuando algo no responde o falta espacio, y no muestra datos personales, solo estados y conteos.",
@@ -1071,7 +1095,7 @@ function renderProyectos(el){
     atras.disabled = true;
     const f = filtro.toLowerCase();
     const res = PROYECTOS.filter(p => (!cat || p.cat === cat) &&
-      [p.nombre, p.corto, p.texto, ...p.tech, ...(p.destacados || [])].join(' ').toLowerCase().includes(f));
+      [p.nombre, p.corto, p.texto, ...p.tech, ...(p.destacados || []), ...(p.modulos || []).flatMap(m => [m.titulo, ...m.puntos])].join(' ').toLowerCase().includes(f));
     pag.innerHTML = `<h3>Proyectos</h3><p class="sub">Sistemas que he construido para la operación diaria.</p>
       <div class="filtros" role="group" aria-label="Filtrar por categoría">${CATEGORIAS.map(c => `<button data-cat="${c.id}" aria-pressed="${c.id === cat}">${c.nombre} <small>${c.id ? PROYECTOS.filter(p => p.cat === c.id).length : PROYECTOS.length}</small></button>`).join('')}</div>
       ${res.length ? `<div class="rejilla">${res.map(p => `
@@ -1088,6 +1112,7 @@ function renderProyectos(el){
     pag.innerHTML = `<div class="detalle">${mock(p, true)}<h3>${p.nombre}</h3><p class="sub">${p.corto}</p>
       <p>${p.texto}</p>
       ${p.destacados ? `<h4>Lo que incluye</h4><ul class="destacados">${p.destacados.map(d => `<li>${d}</li>`).join('')}</ul>` : ''}
+      ${p.modulos ? `<h4>Lo que incluye</h4>${p.modulos.map(m => `<h5 class="modulo">${m.titulo}</h5><ul class="destacados">${m.puntos.map(d => `<li>${d}</li>`).join('')}</ul>`).join('')}` : ''}
       ${p.caso ? `<div class="caso"><h4>Caso técnico · ${p.caso.titulo}</h4>
         <p><b>Problema.</b> ${p.caso.problema}</p><p><b>Causa.</b> ${p.caso.causa}</p><p><b>Solución.</b> ${p.caso.solucion}</p></div>` : ''}
       ${p.privacidad ? `<p class="privacidad"><b>Privacidad por diseño.</b> ${p.privacidad}</p>` : ''}

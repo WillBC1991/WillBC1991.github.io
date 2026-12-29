@@ -34,8 +34,10 @@ export const PERFIL = `
 - Fondo de Ahorro (uso interno): acumulado del fondo de ahorro por razón social y quincena, notas por empleado, auditoría e historial.
 - Reporte Camino del Sol (uso interno): procesa nóminas en el navegador y genera el reporte en Excel; lista de facturas editable y avance guardado en el navegador.
 - Panel administrativo (uso interno): panel de solo lectura con el estado de todos los proyectos del servidor (sitios, servicios, tareas, respaldos, carga, memoria, disco) y alertas; sin datos personales.
+- Devek (uso interno): acumulado de provisión de aguinaldo por persona; se sueltan los Excel de nómina de cada quincena, se lee en el navegador la columna de provisión de aguinaldo de cada empresa y se acumula por quincena y por colaborador, con historial de cargas y borrados, filtros por empresa, año e ID o nombre, y exportación a Excel.
+- Smart Operaciones también incluye el módulo Presupuesto Nomen.
 - Servidor de aplicaciones (uso interno): servidor Ubuntu propio donde viven los sistemas internos; Caddy en Docker como proxy inverso con HTTPS interno y cabeceras de seguridad, acceso solo desde la red de la oficina, servicios systemd sin privilegios, ciclo previo → producción con visto bueno y respaldos con regreso a versiones.
-- Smart RH además: altas y bajas sincronizadas con BioTime, aviso diario por correo de colaboradores sin checadas (respeta festivos, vacaciones y home office), portal con cuentas por rol.
+- Smart RH además: asistencia con BioTime, bajas, vacaciones, home office y justificaciones en el servidor interno (con entorno de previo). Altas automáticas desde BioTime y baja automática en BioTime validando código, fecha y nombre. Aviso diario (L-V 8:30) por correo de Microsoft 365 de quien lleva 5 días hábiles sin checar, respetando festivos, vacaciones y home office, sin repetir avisos antes de 15 días. Calendario de festivos 2027 con migración que no duplica fechas. Portal con cuentas por rol y contraseñas temporales cifradas (PBKDF2-SHA256) enviadas solo por correo.
 - Caso técnico de BID Capital: las facturas mostraban montos de la plantilla en la vista protegida de Excel porque las fórmulas conservaban resultados guardados; se resolvió escribiendo el resultado correcto junto con cada fórmula.
 
 ## Certificaciones
