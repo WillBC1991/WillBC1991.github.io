@@ -334,6 +334,8 @@ body.en-escritorio.fondo-imagen .fondo .logo{opacity:.5;filter:brightness(3) dro
 .vacio{padding:40px 0;color:var(--tenue)}
 .proximo{display:inline-block;margin-top:6px;padding:3px 9px;border-radius:999px;font-style:normal;font-size:.72rem;font-weight:600;letter-spacing:.02em;color:#f2b33d;background:rgba(242,179,61,.12);border:1px solid rgba(242,179,61,.45)}
 .detalle .proximo{margin:0 0 .4rem}
+.cabecera{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.boton.pdf{flex:none;font-size:.82rem;padding:8px 14px}
 .filtros{display:flex;gap:6px;margin-top:1rem;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}
 .filtros::-webkit-scrollbar{display:none}
 .filtros button{flex:none;padding:6px 12px;border-radius:999px;border:1px solid var(--linea);background:rgba(255,255,255,.03);color:#dfe2f3;font:inherit;font-size:.8rem;cursor:pointer;white-space:nowrap}
@@ -361,6 +363,8 @@ body.en-escritorio.fondo-imagen .fondo .logo{opacity:.5;filter:brightness(3) dro
 
 /* Certificaciones: sin colores de acento, el color lo ponen las insignias */
 .ventana-certs .cuerpo h4{font-family:"Inter",var(--body);font-size:.78rem;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#8b8e96;margin:2rem 0 .9rem}
+.cabecera{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.boton.pdf{flex:none;font-size:.82rem;padding:8px 14px}
 .filtros{display:flex;gap:6px;flex-wrap:wrap;margin:1.1rem 0 .4rem}
 .filtro{padding:6px 12px;border-radius:999px;border:1px solid var(--linea);font-size:.8rem;color:#c9cbd2;background:rgba(255,255,255,.03)}
 .filtro:hover{background:rgba(255,255,255,.08)}
@@ -1109,7 +1113,7 @@ function renderProyectos(el){
     const f = filtro.toLowerCase();
     const res = PROYECTOS.filter(p => (!cat || p.cat === cat) &&
       [p.nombre, p.corto, p.texto, ...p.tech, ...(p.destacados || []), ...(p.modulos || []).flatMap(m => [m.titulo, ...m.puntos])].join(' ').toLowerCase().includes(f));
-    pag.innerHTML = `<h3>Proyectos</h3><p class="sub">Sistemas que he construido para la operación diaria.</p>
+    pag.innerHTML = `<div class="cabecera"><div><h3>Proyectos</h3><p class="sub">Sistemas que he construido para la operación diaria.</p></div><a class="boton pdf" href="proyectos-wilfrido-becerril.pdf" download onclick="contar('descarga/pdf-proyectos', 'PDF de proyectos')">Descargar PDF ↓</a></div>
       <div class="filtros" role="group" aria-label="Filtrar por categoría">${CATEGORIAS.map(c => `<button data-cat="${c.id}" aria-pressed="${c.id === cat}">${c.nombre} <small>${c.id ? PROYECTOS.filter(p => p.cat === c.id).length : PROYECTOS.length}</small></button>`).join('')}</div>
       ${res.length ? `<div class="rejilla">${res.map(p => `
         <button class="tarjeta" data-id="${p.id}">${mock(p)}

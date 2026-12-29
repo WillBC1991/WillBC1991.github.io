@@ -15,3 +15,7 @@
 /Music/
 /Siguiente Fondo de pantalla.png
 /Barner.jpg
+
+# Generador del PDF de proyectos: dependencias y archivo temporal
+/herramientas/node_modules/
+/herramientas/_presentacion.html
