@@ -426,10 +426,14 @@ body.en-escritorio.fondo-imagen .fondo .logo{opacity:.5;filter:brightness(3) dro
 }
 
 /* Contacto */
-.campo{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
-.campo label{font-size:.82rem;color:var(--tenue)}
-.campo input,.campo textarea{padding:10px 12px;border-radius:10px;border:1px solid var(--linea);background:rgba(0,0,0,.25);color:var(--texto);font:inherit;font-size:.92rem;resize:vertical}
-.enlaces{display:flex;gap:10px;flex-wrap:wrap;margin:1.2rem 0 1.8rem}
+.campo{display:flex;flex-direction:column;gap:4px;margin-bottom:10px}
+.campo label{font-size:.78rem;color:var(--tenue)}
+.campo input,.campo textarea{padding:7px 10px;border-radius:8px;border:1px solid var(--linea);background:rgba(0,0,0,.25);color:var(--texto);font:inherit;font-size:.86rem;resize:vertical}
+.enlaces{display:flex;gap:8px;flex-wrap:wrap;margin:.7rem 0 1rem}
+.enlaces .boton{padding:6px 12px;font-size:.8rem}
+h3.hablemos{font-size:1.35rem;margin-bottom:.15rem}
+.hablemos-sub{font-size:.85rem;margin:0}
+#formContacto .boton{padding:8px 16px;font-size:.85rem}
 .campo input:focus,.campo textarea:focus{outline:none;border-color:rgba(242,179,61,.6)}
 .campo input:user-invalid,.campo textarea:user-invalid{border-color:var(--rosa)}
 .campo .op{color:var(--tenue);opacity:.7}
@@ -908,7 +912,7 @@ const APPS = {
   proyectos:{titulo:"Proyectos", w:860, h:600, render:renderProyectos, sinpad:true},
   cv:{titulo:"Currículum", w:640, h:580, render:renderCV},
   certificaciones:{titulo:"Certificaciones", w:860, h:620, render:renderCertificaciones, sinpad:true, clase:"ventana-certs"},
-  contacto:{titulo:"Contacto", w:520, h:560, render:renderContacto},
+  contacto:{titulo:"Contacto", w:460, h:480, render:renderContacto},
   terminal:{titulo:"Terminal", w:640, h:420, render:renderTerminal, sinpad:true},
 };
 APPS.chat = {titulo:"Pregúntale a Will", w:520, h:620, render:renderChat, sinpad:true};
@@ -1295,7 +1299,7 @@ function renderCV(el){
 }
 
 function renderContacto(el){
-  el.innerHTML = `<h3>Hablemos</h3><p class="sub">Proyectos, colaboraciones o dudas sobre automatización de procesos.</p>
+  el.innerHTML = `<h3 class="hablemos">Hablemos</h3><p class="sub hablemos-sub">Proyectos, colaboraciones o dudas sobre automatización de procesos.</p>
     <div class="enlaces">
       <a class="boton sec" href="mailto:${PERFIL.correo}">${PERFIL.correo}</a>
       <a class="boton sec" href="${PERFIL.linkedin}" target="_blank" rel="noopener">LinkedIn</a>
@@ -1304,7 +1308,7 @@ function renderContacto(el){
     <form id="formContacto" novalidate>
       <div class="campo"><label for="cn">Tu nombre</label><input id="cn" name="nombre" autocomplete="name" required maxlength="100"></div>
       <div class="campo"><label for="ce">Tu correo <span class="op">(para responderte)</span></label><input id="ce" name="email" type="email" autocomplete="email" required maxlength="150"></div>
-      <div class="campo"><label for="cm">Mensaje</label><textarea id="cm" name="mensaje" rows="5" required maxlength="5000"></textarea></div>
+      <div class="campo"><label for="cm">Mensaje</label><textarea id="cm" name="mensaje" rows="3" required maxlength="5000"></textarea></div>
       <div class="trampa" aria-hidden="true"><input name="_gotcha" tabindex="-1" autocomplete="off"></div>
       <div class="envio"><button class="boton" id="enviar" type="submit">${SERVICIOS.formspree ? 'Enviar mensaje' : 'Abrir en mi correo'}</button>
         <p class="resultado" id="resultado" role="status" aria-live="polite"></p></div>
