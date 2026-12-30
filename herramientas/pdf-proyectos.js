@@ -54,9 +54,8 @@ function html({PERFIL, PROYECTOS, CATEGORIAS}) {
       <p class="eyebrow">${esc(p.nombre)} · Arquitectura</p><h2>Arquitectura actual</h2><p class="arq-intro">${esc(p.arquitectura.intro)}</p>
       <div class="capas">${p.arquitectura.capas.map((c, n) => `<div class="capa"><small>${n + 1} · ${esc(c.rol)}</small><strong>${esc(c.nombre)}</strong><ul>${c.puntos.map(x => `<li>${esc(x)}</li>`).join('')}</ul></div>`).join('<i class="flecha">→</i>')}</div>
       ${pie(i + 3)}</section>`;
-    const puntos = p.modulos
-      ? p.modulos.map(m => `<h4 class="mod">${esc(m.titulo)}</h4><ul>${m.puntos.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`).join('')
-      : p.destacados ? `<ul>${p.destacados.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : '';
+    const puntos = (p.destacados && !p.cont ? `<ul>${p.destacados.map(x => `<li>${esc(x)}</li>`).join('')}</ul>` : '')
+      + (p.modulos ? p.modulos.map(m => `<h4 class="mod">${esc(m.titulo)}</h4><ul>${m.puntos.map(x => `<li>${esc(x)}</li>`).join('')}</ul>`).join('') : '');
     const visual = p.imagen
       ? `<img class="cap" src="${url(p.imagen)}" alt="">`
       : `<div class="mock" style="--c:${p.color}"><i class="lado"></i><div class="area"><i></i><div><i></i><i></i><i></i></div><div><i></i><i></i><i></i></div></div><span>Captura próximamente</span></div>`;
